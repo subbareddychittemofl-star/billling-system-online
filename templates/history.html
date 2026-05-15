@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Bill History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📜 Bill History</h1>
+
+    {% for bill in bills %}
+
+        <div class="history-box">
+
+            <h3>Invoice ID : {{ bill[0] }}</h3>
+
+            <p><b>Customer:</b> {{ bill[1] }}</p>
+
+            <p><b>Phone:</b> {{ bill[2] }}</p>
+
+            <pre>{{ bill[3] }}</pre>
+
+            <a href="/delete/{{ bill[0] }}">
+
+                <button>
+
+                    🗑️ Delete Bill
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+    <a href="/">⬅ Back To Billing</a>
+
+</div>
+
+</body>
+
+</html>

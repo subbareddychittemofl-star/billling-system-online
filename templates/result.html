@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Generated Bill</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>✅ Generated Bill</h1>
+
+        <pre>{{ bill }}</pre>
+
+        <a href="/">Generate Another Bill</a>
+
+    </div>
+
+</body>
+
+</html>

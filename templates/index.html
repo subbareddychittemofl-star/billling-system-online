@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Billing System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 Automated Billing System</h1>
+
+    <form action="/bill" method="POST">
+
+        <input type="text"
+               name="customer"
+               placeholder="Customer Name"
+               required>
+
+        <input type="text"
+               name="phone"
+               placeholder="Phone Number"
+               required>
+
+        <hr>
+
+        <div id="items">
+
+            <div class="item">
+
+                <input type="text"
+                       name="product"
+                       placeholder="Product Name"
+                       required>
+
+                <input type="number"
+                       name="quantity"
+                       placeholder="Quantity"
+                       required>
+
+                <input type="number"
+                       name="price"
+                       placeholder="Price"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                onclick="addItem()">
+
+            ➕ Add Product
+
+        </button>
+
+        <br><br>
+
+        <button type="submit">
+
+            Generate Bill
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+function addItem() {
+
+    let itemDiv = document.createElement("div");
+
+    itemDiv.classList.add("item");
+
+    itemDiv.innerHTML = `
+
+        <input type="text"
+               name="product"
+               placeholder="Product Name"
+               required>
+
+        <input type="number"
+               name="quantity"
+               placeholder="Quantity"
+               required>
+
+        <input type="number"
+               name="price"
+               placeholder="Price"
+               required>
+
+    `;
+
+    document.getElementById("items").appendChild(itemDiv);
+}
+
+</script>
+
+</body>
+
+</html>

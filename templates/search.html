@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Search Bills</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔍 Search Bills</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Enter customer or phone"
+               required>
+
+        <button type="submit">
+
+            Search
+
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% for bill in bills %}
+
+        <div class="history-box">
+
+            <h3>Invoice ID : {{ bill[0] }}</h3>
+
+            <p><b>Customer:</b> {{ bill[1] }}</p>
+
+            <p><b>Phone:</b> {{ bill[2] }}</p>
+
+            <pre>{{ bill[3] }}</pre>
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+    <a href="/">⬅ Back To Billing</a>
+
+</div>
+
+</body>
+
+</html>
