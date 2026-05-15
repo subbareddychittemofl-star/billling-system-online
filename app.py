@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
-import webbrowser
 import urllib.parse
+import os
 
 app = Flask(__name__)
 
@@ -41,20 +41,21 @@ def init_db():
 init_db()
 
 
-# OPEN WHATSAPP
-def send_whatsapp_message(phone, message):
+# GENERATE WHATSAPP LINK
+def generate_whatsapp_link(phone, message):
 
     phone_number = phone.strip()
 
     # ADD INDIA COUNTRY CODE
     if not phone_number.startswith("91"):
+
         phone_number = "91" + phone_number
 
     encoded_message = urllib.parse.quote(message)
 
     whatsapp_url = f"https://wa.me/{phone_number}?text={encoded_message}"
 
-    webbrowser.open(whatsapp_url)
+    return whatsapp_url
 
 
 # LOGIN PAGE
@@ -182,12 +183,16 @@ Thank You Visit Again 😊
 
     conn.close()
 
-    # OPEN WHATSAPP
-    send_whatsapp_message(phone, bill_text)
+    # GENERATE WHATSAPP LINK
+    whatsapp_link = generate_whatsapp_link(
+        phone,
+        bill_text
+    )
 
     return render_template(
         'result.html',
-        bill=bill_text
+        bill=bill_text,
+        whatsapp_link=whatsapp_link
     )
 
 
@@ -247,8 +252,10 @@ def search():
 
             """,
 
-            ('%' + keyword + '%',
-             '%' + keyword + '%')
+            (
+                '%' + keyword + '%',
+                '%' + keyword + '%'
+            )
 
         )
 
@@ -301,4 +308,9 @@ def logout():
 # RUN WEBSITE
 if __name__ == '__main__':
 
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+
+    app.run(
+        host='0.0.0.0',
+        port=port
+    )
